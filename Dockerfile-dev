@@ -15,7 +15,7 @@ ENV VOLTTRON_ROOT=${CODE_ROOT}/volttron
 ENV VOLTTRON_USER=volttron
 ENV USER_PIP_BIN=${VOLTTRON_USER_HOME}/.local/bin
 ENV RMQ_ROOT=${VOLTTRON_USER_HOME}/rabbitmq_server
-ENV RMQ_HOME=${RMQ_ROOT}/rabbitmq_server-3.7.7
+ENV RMQ_HOME=${RMQ_ROOT}/rabbitmq_server-3.12.2
 #
 USER root
 RUN set -eux; apt-get update; apt-get install -y --no-install-recommends \
@@ -39,7 +39,8 @@ RUN set -eux; apt-get update; apt-get install -y --no-install-recommends \
     curl \
     ca-certificates \
     libffi-dev \
-    sqlite3
+    sqlite3 \
+    sudo
 #
 # Set default 'python' to 'python3'
 RUN update-alternatives --install /usr/bin/python python /usr/bin/python3 1
@@ -95,8 +96,8 @@ RUN if [ "${install_rmq}" = "false" ] ; then \
     else \
       mkdir $RMQ_ROOT && \
       set -eux && \
-      wget -P $VOLTTRON_USER_HOME https://github.com/rabbitmq/rabbitmq-server/releases/download/v3.7.7/rabbitmq-server-generic-unix-3.7.7.tar.xz && \
-      tar -xf $VOLTTRON_USER_HOME/rabbitmq-server-generic-unix-3.7.7.tar.xz --directory $RMQ_ROOT && \
+      wget -P $VOLTTRON_USER_HOME https://github.com/rabbitmq/rabbitmq-server/releases/download/v3.12.2/rabbitmq-server-generic-unix-3.12.2.tar.xz && \
+      tar -xf $VOLTTRON_USER_HOME/rabbitmq-server-generic-unix-3.12.2.tar.xz --directory $RMQ_ROOT && \
       $RMQ_HOME/sbin/rabbitmq-plugins enable rabbitmq_management rabbitmq_federation rabbitmq_federation_management rabbitmq_shovel rabbitmq_shovel_management rabbitmq_auth_mechanism_ssl rabbitmq_trust_store;  \
     fi
 ############################################
