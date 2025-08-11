@@ -68,3 +68,8 @@ agents:
 #  platform.bacnet_proxy:
 #    source: $VOLTTRON_ROOT/services/core/BACnetProxy
 #    config: $CONFIG/bacnet-proxy.json
+
+web_users:
+  username: "admin"
+  password: "admin"
+  groups: ["admin", "vui"]
